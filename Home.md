@@ -6,11 +6,28 @@ This is the wiki for the `burden_testing` repository, which contains a software 
 
 In order to maximise compatibility and ease of deployment, we have packaged the software in a singularity container. We have also added support for a second software, SMMAT, which is described in [this article](https://pubmed.ncbi.nlm.nih.gov/30639324/). Like MONSTER, SMMAT allows fitting a mixed model, thereby taking into account fine population structure and other random effects. It also has an efficient implementation that makes it orders of magnitude faster to run than MONSTER.
 
-## Prerequisites
+## Prerequisites and installation
 
 ### Container version
 In order to run the containerised version, the only thing you will need is a recent (>v3.0) version of the Singularity software. Installation instructions can be found [here](https://syslabs.io).
 
+In order to install the container, run :
+```
+singularity pull shub://hmgu-itg/burden_testing
+```
+Then interact with the container, e.g.: 
+```
+singularity exec burden_testing_latest.sif help
+```
 ### Script version
 
-The list of prerequisites needed is described [here]().
+The list of prerequisites needed is described [here](https://github.com/hmgu-itg/burden_testing/wiki/Script-Version-Requirements).
+[add install steps]
+
+## Pipeline overview
+
+[in each case describe the broad steps]
+
+## Data input
+
+[describe the input files needed]
