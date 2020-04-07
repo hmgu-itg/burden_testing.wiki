@@ -1,0 +1,14 @@
+# Welcome to the burden_testing wiki!
+
+## Introduction
+
+This is the wiki for the `burden_testing` repository, which contains a software suite for running rare variant aggregation tests from next-generation sequencing data. It started out as a collection of perl scripts wrapping the [MONSTER software](http://galton.uchicago.edu/~mcpeek/software/MONSTER/). It was used in this configuration to run the analyses for [this article](https://pubmed.ncbi.nlm.nih.gov/30405126/) and [this one](https://doi.org/10.1101/854752). This early version has been released as v1.0, available for download in the [releases section](https://github.com/hmgu-itg/burden_testing/releases/tag/v1.0).
+
+In order to maximise compatibility and ease of deployment, we have packaged the software in a singularity container. We have also added support for a second software, SMMAT, which is described in [this article](https://pubmed.ncbi.nlm.nih.gov/30639324/). Like MONSTER, SMMAT allows fitting a mixed model, thereby taking into account fine population structure and other random effects. It also has an efficient implementation that makes it orders of magnitude faster to run than MONSTER.
+
+## Prerequisites
+
+### Container version
+In order to run the containerised version, the only thing you will need is a recent (>v3.0) version of the Singularity software. Installation instructions can be found [here](https://syslabs.io).
+
+### Script version
