@@ -15,6 +15,5 @@ The following items should be available:
 
 The filtering of variants partially based on the annotation found in the vcf files. The following INFO fields have to be present:
 
-* **consequence** - the most severe [consequence](http://www.ensembl.org/info/genome/variation/predicted_data.html) assigned to the variant based on Ensembl [VEP](http://www.ensembl.org/info/docs/tools/vep/index.html)
 * **lof** - [loftee](https://github.com/konradjk/loftee) loss-of-function annotation (HC and LC for the high confidence and low confidence variants respectively)
 * **AN**, **AC** and **AF** for filtering for allele frequency and missingness.
