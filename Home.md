@@ -12,3 +12,5 @@ In order to maximise compatibility and ease of deployment, we have packaged the 
 In order to run the containerised version, the only thing you will need is a recent (>v3.0) version of the Singularity software. Installation instructions can be found [here](https://syslabs.io).
 
 ### Script version
+
+The list of prerequisites needed is described [here]().
