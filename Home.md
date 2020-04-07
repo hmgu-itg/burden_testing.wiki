@@ -19,14 +19,14 @@ Then interact with the container, e.g.:
 ```
 singularity exec burden_testing_latest.sif help
 ```
+## Pipeline overview
+
+[in each case describe the broad steps]
+
 ### Script version
 
 The list of prerequisites needed is described [here](https://github.com/hmgu-itg/burden_testing/wiki/Script-Version-Requirements).
 [add install steps]
-
-## Pipeline overview
-
-[in each case describe the broad steps]
 
 ## Data input
 
