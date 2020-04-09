@@ -20,10 +20,20 @@ Then interact with the container, e.g.:
 singularity exec burden_testing_latest.sif help
 ```
 
-More details on how the software is packaged can be found [here]().
+More details on how the software is packaged can be found [here](https://github.com/hmgu-itg/burden_testing/wiki/Containers-and-Packaging).
+
 ## Pipeline overview
 
-[in each case describe the broad steps]
+### Single-cohort variant aggregation test and meta-analysis using SMMAT
+> ** Note: ** We recommend using SMMAT even in a single-cohort setting for its computational efficiency.
+
+### Single-cohort variant aggregation test using MONSTER
+
+The broad steps are as follows:
+
+#### 1. Prepare resource files
+
+#### 2. Run the tests
 
 ### Script version
 
