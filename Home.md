@@ -13,7 +13,7 @@ MUMMY simplifies running SMMAT and MONSTER, in that it takes care of all the for
 ## Prerequisites and installation
 
 ### Container version
-In order to run the containerised version, the only thing you will need is a recent (>v3.0) version of the Singularity software. Installation instructions can be found [here](https://syslabs.io).
+In order to run the containerised version, the only thing you will need is a recent (>v3.0) version of the Singularity software. Ask your admin to do this for you if you are not superuser. If you have a HPC environment, singularity is fully compatible, but it may need to be installed on the nodes. Installation instructions can be found [on the official singularity website](https://sylabs.io/singularity/).
 
 In order to install the container, run :
 ```
@@ -30,6 +30,19 @@ More details on how the software is packaged can be found [here](https://github.
 
 ### Single-cohort variant aggregation test and meta-analysis using SMMAT
 > ** Note: ** We recommend using SMMAT even in a single-cohort setting for its computational efficiency.
+The broad steps are as follows:
+
+#### 1. Create variant lists, for every cohort
+This is a simple file describing the chromosome, position and alleles of all the variants present in your cohort. It is produced by the `step1` script, which is documented [here]().
+
+#### 2. Merge variant lists (meta-analysis only)
+In case several cohorts are to be meta-analysed, merge variant lists into a single unified file, and apply the variant filters you think are appropriate.
+
+#### 3. Prepare resource files, for every cohort
+These are resource files that the pipeline needs in order to perform variant selection. They are downloaded from various Internet resources and converted into a format the pipeline understands. Use the `prepare_regions` command for this, documented [here]().
+
+#### 4. Create set file, once across all cohorts
+Taking as input your single-cohort or merged variant list, create a set file
 
 ### Single-cohort variant aggregation test using MONSTER
 
