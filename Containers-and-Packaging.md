@@ -4,6 +4,8 @@ Originally, the container was written as a Singularity definition file, with the
 
 However, the container has to download large files, particularly the Ensembl VEP cache (~15Gb), which makes the image too large and too long to build on Singularity Hub. The Singularity recipe was converted to a Dockerfile, and the resulting container uploaded to Docker hub at `agilly/hmgu_itg`. This was then bootstrapped into the Singularity container described in the `Singularity_via_docker` recipe.
 
+> :warning: **Pulling from singularity hub currently doesn't work**: The below command won't pull anything. For now you will have to build locally from Docker Hub (second and third commands)
+
 In order to pull from Singularity Hub:
 
 ```bash
