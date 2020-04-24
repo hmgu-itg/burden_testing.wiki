@@ -52,9 +52,19 @@ More details on how the software is packaged can be found [here](https://github.
 
 ## Pipeline overview
 
+ ** Note: ** We recommend using SMMAT even in a single-cohort setting for its computational efficiency.
+### Single-cohort variant aggregation test using MONSTER
+
+#### 1. Prepare resource files
+
+#### 2. Run the tests
+
+### Script version
+
+The list of prerequisites needed is described [here](https://github.com/hmgu-itg/burden_testing/wiki/Script-Version-Requirements).
+[add install steps]
+
 ### Single-cohort variant aggregation test and meta-analysis using SMMAT
-> ** Note: ** We recommend using SMMAT even in a single-cohort setting for its computational efficiency.
-The broad steps are as follows:
 
 #### 1. Create variant lists, for every cohort
 This is a simple file describing the chromosome, position and alleles of all the variants present in your cohort. It is produced by the `step1` script, which is documented [here]().
@@ -67,19 +77,6 @@ These are resource files that the pipeline needs in order to perform variant sel
 
 #### 4. Create set file, once across all cohorts
 Taking as input your single-cohort or merged variant list, create a set file
-
-### Single-cohort variant aggregation test using MONSTER
-
-The broad steps are as follows:
-
-#### 1. Prepare resource files
-
-#### 2. Run the tests
-
-### Script version
-
-The list of prerequisites needed is described [here](https://github.com/hmgu-itg/burden_testing/wiki/Script-Version-Requirements).
-[add install steps]
 
 ## Data input
 
