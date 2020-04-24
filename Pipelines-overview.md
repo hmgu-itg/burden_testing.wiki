@@ -1,4 +1,6 @@
-** Note: ** We recommend using SMMAT even in a single-cohort setting for its computational efficiency.
+
+_**Note:** We recommend using SMMAT even in a single-cohort setting for its computational efficiency._
+
 ### Single-cohort variant aggregation test using MONSTER
 
 #### 1. Prepare resource files
