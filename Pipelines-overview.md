@@ -1,7 +1,10 @@
 
 _**Note:** We recommend using SMMAT even in a single-cohort setting for its computational efficiency._
 
-### Single-cohort variant aggregation test using MONSTER
+You can run 3 different pipelines using MUMMY:
+![](https://github.com/hmgu-itg/burden_testing/blob/master/SMMAT_pipelines.png?raw=true)
+
+### Pipeline 1. Single-cohort variant aggregation test using MONSTER
 
 #### 1. Prepare resource files
 
@@ -12,7 +15,7 @@ _**Note:** We recommend using SMMAT even in a single-cohort setting for its comp
 The list of prerequisites needed is described [here](https://github.com/hmgu-itg/burden_testing/wiki/Script-Version-Requirements).
 [add install steps]
 
-### Single-cohort variant aggregation test and meta-analysis using SMMAT
+### Pipeline 2. Single-cohort variant aggregation test using SMMAT
 
 #### 1. Create variant lists, for every cohort
 This is a simple file describing the chromosome, position and alleles of all the variants present in your cohort. It is produced by the `step1` script, which is documented [here]().
