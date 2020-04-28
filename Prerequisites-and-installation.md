@@ -1,7 +1,7 @@
 ## Prerequisites and installation
 
 ### Container version
-In order to run the containerised version, the only thing you need is a recent (>v3.0) version of the Singularity software. Ask your admin to do this for you if you are not superuser. If you have a HPC environment, singularity is fully compatible, but it may need to be installed on the nodes. Installation instructions can be found [on the official singularity website](https://sylabs.io/singularity/).
+In order to run the containerised version, the only thing you need is a recent (>v3.0) version of the Singularity software. Ask your admin to install this for you if you are not superuser. If you have a HPC environment, singularity is fully compatible, but it will need to be installed on the nodes. Installation instructions can be found [on the official singularity website](https://sylabs.io/singularity/).
 
 #### Downloading the pre-built Singularity container
 
