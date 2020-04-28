@@ -8,7 +8,7 @@ SAMPLE001  0.593
 SAMPLE002  -0.135
 ```
 
-Note that the file above contains standardised values. We advise you to regress out any relevant covariate, since adding covariates in the analysis is not currently supported. If you would like this function added, please raise a GitHub issue or contact the developers.
+Note that the file above contains standardised values. We advise you to regress out any relevant covariate directly from your phenotype, standardise and renormalise residuals, since adding covariates in the analysis is not currently supported. If you would like this function added, please raise a GitHub issue or contact the developers.
 
 ## Genotypes
 You will need per-chromosome or genome-wide VCF files. For parallelism, we advise to use per-chromosome ones. The following VCF `INFO` fields should be present:
