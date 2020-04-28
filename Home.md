@@ -16,7 +16,7 @@ MUMMY simplifies running SMMAT and MONSTER, in that it takes care of all the for
 * First, head over to the [installation page](https://github.com/hmgu-itg/burden_testing/wiki/Prerequisites-and-installation)
 * [Prepare](https://github.com/hmgu-itg/burden_testing/wiki/Data-input) your data
 * Then, read about the [three pipelines](https://github.com/hmgu-itg/burden_testing/wiki/Pipelines-overview) you can run using this software.
-* Finally, [prepare your data]() and run!
+* Run the analysis!
 
 ## Data input
 
