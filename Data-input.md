@@ -8,7 +8,7 @@ SAMPLE001  0.593
 SAMPLE002  -0.135
 ```
 
-Note that the file above contains standardised values. We advise you to regress out any relevant covariate, since adding covariates in the analysis is not currently supported.
+Note that the file above contains standardised values. We advise you to regress out any relevant covariate, since adding covariates in the analysis is not currently supported. If you would like this function added, please raise a GitHub issue or contact the developers.
 
 ## Genotypes
 You will need per-chromosome or genome-wide VCF files. For parallelism, we advise to use per-chromosome ones. The following VCF `INFO` fields should be present:
@@ -17,10 +17,14 @@ You will need per-chromosome or genome-wide VCF files. For parallelism, we advis
 * `AN` : allele number
 * `AF` : allele frequency
 
+** Note: ** Since this pipeline is designed for sequencing data, the only `FORMAT` field that will be used is `GT`. Dosages are not supported. Please contact the developers if you would like this feature added.
+
 If you are planning to run a LoF analysis, then the following fields produced by Loftee annotation must be added to the VCF:
 
 * `LoF_conf`: LoF confidence assigned by Loftee. Should take value `LC`, `HC` or `-` for low-confidence, high-confidence and not LoF.
 * `LoF_comment`: Comment produced by Loftee. Can take any value assigned by Loftee such as `NON_CAN_SPLICE` or `NON_CAN_SPLICE_SURR`. This field is not parsed by the pipeline.
+
+Please contact the developers if you would like help/info on how to add these fields (you have to run loftee yourself, since the relevant Ensembl REST API plugin has not been functional for years).
 
 ### Producing GDS files
 The above VCFs are used by the variant parser and are required no matter which pipeline you want to run. If you want to run a SMMAT pipeline (which we recommend), you will need to convert your VCFs to GDS, since SMMAT does not support any other format. 
