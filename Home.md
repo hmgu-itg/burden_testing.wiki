@@ -18,6 +18,3 @@ MUMMY simplifies running SMMAT and MONSTER, in that it takes care of all the for
 * Then, read about the [three pipelines](https://github.com/hmgu-itg/burden_testing/wiki/Pipelines-overview) you can run using this software.
 * Run the analysis!
 
-## Data input
-
-[describe the input files needed]
