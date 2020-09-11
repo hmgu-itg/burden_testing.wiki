@@ -31,6 +31,16 @@ for i in {1..22}; do zcat $cohort_name.chr$i.variantlist.gz; done | gzip > $coho
 
 ### Turning the variant info file into a group file
 
+For this, you will first need the eQTL, gene regions and regulatory region information. This info is downloaded from online sources by the `prepare-regions` script. Run it the following way:
+
+```bash
+prepare-regions -o $(pwd)/geneset_data
+```
+
+This process will take some time and will download a sizeable amount of data ().
+
+Once the data is available, it can be cross-referenced with your variants to see which variants fall within which region of interest, and build sets from that.
+
 ```
 Variant selector
 version: v12 Last modified: 2020.Mar.30
