@@ -31,6 +31,39 @@ for i in {1..22}; do zcat $cohort_name.chr$i.variantlist.gz; done | gzip > $coho
 
 ### Turning the variant info file into a group file
 
+```
+Variant selector
+version: v12 Last modified: 2020.Mar.30
+
+Usage: /usr/local/bin/burden_testing/make-group-file <parameters>
+
+Variant filter options:
+     -g  - list of gencode features.
+     -e  - list of linked GTEx featuress
+     -l  - list of linked overlapping features.
+     -x  - extend genomic regions (bp).
+     -o  - include variants with severe consequences only (more severe than missense).
+     -C  - config file
+     -i  - input variant list, tab-separated, bgzipped and indexed (required, no default, each line has to have 5 fields: chr,pos,ID,ref,alt)
+
+Parameters to set up scores for variants:
+     -s  - turn weights on. Arguments: CADD, EigenPhred
+     -t  - the value with which the scores will be shifted (default value: if Eigen score weighting specified: 1, otherwise: 0)
+     -k  - below the specified cutoff value, the variants will be excluded (default: 0)
+
+Gene list and chunking:
+     -L  - file with gene IDs (if not specified all genes will be analyzed).
+     -d  - total number of chunks (default: 1).
+     -c  - chunk number (default: 1). Takes precedence over SLURM_ARRAY_TASK_ID etc.
+
+General options:
+     -w  - output directory (required, no default)
+
+Other options:
+     -h  - print this message and exit
+```
+
+
 Currently the file contains only info about variants, not the genes that they are relevant to.
 
 ## Step 2 : Running single-cohort SMMAT
