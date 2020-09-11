@@ -5,7 +5,7 @@ In order to run the containerised version, the only thing you need is a recent (
 
 #### Downloading the pre-built Singularity container
 
-The most recent stable build of the container is available [through this link](https://drive.google.com/open?id=1gelkV-wYydUWqmpc6ITPxE2O9cwyWfIJ). This is a Google Drive link, so you won't be able to `wget` it directly from the command line. Instead, we found that `rclone` gives good results. You will find steps on how to configure it [here](https://rclone.org/remote_setup/). We will attempt to keep this link up to date, however if you want to be sure to have the latest version, build your own container as described below.
+The most recent stable build of the container is available [through this link](https://drive.google.com/file/d/1gelkV-wYydUWqmpc6ITPxE2O9cwyWfIJ/view?usp=sharing). This is a Google Drive link, so you won't be able to `wget` it directly from the command line. Instead, we found that `rclone` gives good results. You will find steps on how to configure it [here](https://rclone.org/remote_setup/). If you use `rclone`, please set your root folder ID to `131_TC7twzq03iFG-e4IzKMUhpyDY8waZ`. We will attempt to keep this link up to date, however if you want to be sure to have the latest version, build your own container as described below.
 
 #### Building the latest container
 
