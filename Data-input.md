@@ -43,3 +43,11 @@ done
 ```
 
 It is good practice to prefix the name of the output GDS with the name of your cohort or analysis. We strip most of the fields off your VCFs, so the conversion shouldn't take long, about 30 minutes for ~2000 samples using the above parallelisation. The `-B $(pwd)` above is to bind the current directory to the container. As always with containers, local directories are not available unless you bind them.
+
+If you plan on spending some time prototyping or trying around, you can also do:
+
+```
+singularity shell -B $(pwd) -s /bin/bash burden_latest
+```
+
+Then you will be inside the container and can run `VCF2GDS` directly.
