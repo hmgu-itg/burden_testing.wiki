@@ -38,8 +38,8 @@ The thread number being optional and set to 1 if absent (we do advise to use at 
 
 ```
 for i in {1..22}; do
-  burden_latest VCF2GDS chr$i.vcf.gz $cohort_name.chr$i.gds 10 ## submit this to your job scheduler
+  singularity exec -B $(pwd) burden_latest VCF2GDS chr$i.vcf.gz $cohort_name.chr$i.gds 10 ## submit this to your job scheduler
 done
 ```
 
-It is good practice to prefix the name of the output GDS with the name of your cohort or analysis. We strip most of the fields off your VCFs, so the conversion shouldn't take long, about 30 minutes for ~2000 samples using the above parallelisation.
+It is good practice to prefix the name of the output GDS with the name of your cohort or analysis. We strip most of the fields off your VCFs, so the conversion shouldn't take long, about 30 minutes for ~2000 samples using the above parallelisation. The `-B $(pwd)` above is to bind the current directory to the container. As always with containers, local directories are not available unless you bind them.
