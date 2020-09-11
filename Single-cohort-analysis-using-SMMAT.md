@@ -28,3 +28,43 @@ If you produced per-chromosome files, you will need to concatenate them before t
 ```bash
 for i in {1..22}; do zcat $cohort_name.chr$i.variantlist.gz; done | gzip > $cohort_name.all.variantlist.gz
 ```
+
+### Turning the variant info file into a group file
+
+Currently the file contains only info about variants, not the genes that they are relevant to.
+
+## Step 2 : Running single-cohort SMMAT
+```
+usage: step2 [--] [--help] [--cohort-name COHORT-NAME] [--matrix-prefix
+       MATRIX-PREFIX] [--matrix-type MATRIX-TYPE] [--GDS GDS] [--pheno
+       PHENO] [--group-file GROUP-FILE] [--fam-file FAM-FILE]
+       [--threads THREADS] [--out OUT]
+
+Wrapper for single-cohort SMMAT analysis
+
+flags:
+  -h, --help           show this help message and exit
+
+optional arguments:
+  -c, --cohort-name    Name of the cohort, will be used as output
+                       prefix. Assigned at beginning of project, should
+                       remain constant throughout.
+  -m, --matrix-prefix  Prefix of matrix files for GCTA matrix
+                       ([prefix].grm.gz and [prefix].grm.id are
+                       expected to exist), or matrix file for GEMMA.
+  -t, --matrix-type    Format of the matrix. GCTA and GEMMA formats are
+                       supported. [default: GCTA]
+  -y, --GDS            GDS (genotype) file.
+  -p, --pheno          Phenotype file. Two columns, whitespace or
+                       comma-delimited, with header. The first column
+                       is the sample "id" and is named as such. The
+                       second is the phenotype name. Please avoid
+                       exotic characters in the phenotype name.
+  -g, --group-file     SMMAT group file as xxprovided by the analysis
+                       team.
+  -f, --fam-file       [optional] fam file for GEMMA matrices.
+  --threads            [optional] Number of parallel threads. [default:
+                       1]
+  -o, --out            [optional] Output file. If not set,
+                       [cohort].[trait].out will be used.
+```
