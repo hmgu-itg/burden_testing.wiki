@@ -52,8 +52,8 @@ Your variant data and the gene overlap data can now be combine to produce set an
 |name|description|arguments|
 |-|-|-|
 |exon severe|variants with a "high" predicted consequence according to [Ensembl](https://m.ensembl.org/info/genome/variation/prediction/predicted_data.html) (roughly equivalent to more severe than missense)|`-o`|
-|exon CADD|all exonic variants (+50 bp outside of exons) weighted by the CADD score|`-g exon -x 50 -s CADD`|
-|exon regulatory| same as above, but weighted by Eigen. Variants in regulatory regions that overlap with eQTL for that gene are also included.|`-g exon -x 50 -e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
+|exon CADD|all exonic variants (+50 bp outside of exons) weighted by [CADD scores](http://www.ncbi.nlm.nih.gov/pubmed/30371827)|`-g exon -x 50 -s CADD`|
+|exon regulatory| same as above, but weighted by [Eigen scores](http://www.columbia.edu/~ii2135/information_eigen.html) (phred-scaled). Variants in regulatory regions that overlap with eQTL for that gene are also included.|`-g exon -x 50 -e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
 |regulatory only|same as above but excluding exonic variants|`-e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
 
 ```
