@@ -47,7 +47,7 @@ With this data available, it can be cross-referenced with your variants to see w
 
 ### Building sets using the variant selector
 
-Your variant data and the gene overlap data can now be combine to produce set annotations with weights. The variant annotator that does this allows a lot of flexibility in how you define your test sets.  We have found these four variant selection methods to give good results:
+Your variant data and the gene overlap data can now be combined to produce set annotations with weights. The variant annotator that does this allows a lot of flexibility in how you define your test sets.  We have found these four variant selection methods to give good results:
 
 |name|description|arguments|
 |-|-|-|
@@ -55,6 +55,8 @@ Your variant data and the gene overlap data can now be combine to produce set an
 |exon CADD|all exonic variants (+50 bp outside of exons) weighted by [CADD scores](http://www.ncbi.nlm.nih.gov/pubmed/30371827)|`-g exon -x 50 -s CADD`|
 |exon regulatory| same as above, but weighted by [Eigen scores](http://www.columbia.edu/~ii2135/information_eigen.html) (phred-scaled). Variants in regulatory regions that overlap with eQTL for that gene are also included.|`-g exon -x 50 -e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
 |regulatory only|same as above but excluding exonic variants|`-e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
+
+The full command line arguments of the variant selector are described below. To make parallelisation easier, we expose the `-d` argument, which chunks all Gencode genes into a fixed number of chunks. The number of the chunk being computed is specified by `-c` or by setting the load sharing variables `$LSB_JOBINDEX` or `$SLURM_ARRAY_TASK_ID` for LSF and SLURM, respectively.
 
 ```
 Variant selector
@@ -88,6 +90,13 @@ Other options:
      -h  - print this message and exit
 ```
 
+#### Example
+
+An example (chr21 genes) that can be run on a single machine with 10 threads:
+
+```bash
+for i in {1..10}; do make-group-file -L chr21.genes -C config.txt -i Pomak.chr21.variantlist.gz  -g exon -o -w $(pwd) -d 10 -c $i & done
+```
 
 Currently the file contains only info about variants, not the genes that they are relevant to.
 
