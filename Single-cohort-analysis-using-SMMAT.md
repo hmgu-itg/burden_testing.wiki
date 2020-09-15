@@ -37,9 +37,24 @@ For this, you will first need the eQTL, gene regions and regulatory region infor
 prepare-regions -o $(pwd)/geneset_data
 ```
 
-This process will take some time and will download a sizeable amount of data ().
+This process will take some time and will download a sizeable amount of data (200Gb). Once this is finished, generate a simple config file from the data using this one-liner:
 
-Once the data is available, it can be cross-referenced with your variants to see which variants fall within which region of interest, and build sets from that.
+```bash
+echo -e Linked_features=$(find $(pwd) -name "Linked_features.bed.gz")"\ngencode_file="$(find $(pwd) -name "gencode.basic.annotation.tsv.gz")"\nEigenPath="$(find $(pwd) -name "eigen.phred_v2.dat")"\ncaddPath="$(find $(pwd) -name "whole_genome_SNVs.tsv.gz")> config.txt
+```
+
+With this data available, it can be cross-referenced with your variants to see which variants fall within which region of interest, and build sets from that.
+
+### Building sets using the variant selector
+
+Your variant data and the gene overlap data can now be combine to produce set annotations with weights. The variant annotator that does this allows a lot of flexibility in how you define your test sets.  We have found these four variant selection methods to give good results:
+
+|name|description|arguments|
+|-|-|-|
+|exon severe|variants with a "high" predicted consequence according to [Ensembl](https://m.ensembl.org/info/genome/variation/prediction/predicted_data.html) (roughly equivalent to more severe than missense)|`-o`|
+|exon CADD|all exonic variants (+50 bp outside of exons) weighted by the CADD score|`-g exon -x 50 -s CADD`|
+|exon regulatory| same as above, but weighted by Eigen. Variants in regulatory regions that overlap with eQTL for that gene are also included.|`-g exon -x 50 -e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
+|regulatory only|same as above but excluding exonic variants|`-e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
 
 ```
 Variant selector
