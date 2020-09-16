@@ -37,7 +37,7 @@ At this stage, you can filter your variant list to select variants which you are
 single_cohort_munge_variantlist [variantlist] [max_missingness] [max_af]
 ```
 
-If you would not like to filter, or apply extended filters such as indel removal, please still run `single_cohort_munge_variantlist 0 1` to produce a properly formatted tabixed file.
+> :warning: If you would not like to filter, or apply custom filters such as indel removal using e.g. R, please still run `single_cohort_munge_variantlist 1 1` afterwards to produce a properly formatted tabixed file.
 
 ### Turning the variant info file into a group file
 
