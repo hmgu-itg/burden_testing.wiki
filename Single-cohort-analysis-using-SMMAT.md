@@ -24,10 +24,20 @@ This task is not memory-intensive so small requirements should be sufficient.
 
 The output files will have the standardized naming `[cohort_name][.chrom_name].variantlist.gz` where `chrom_name` is automatically determined by the script.
 
-If you produced per-chromosome files, you will need to concatenate them before the merging step can be run:
+### Post-processing and variant filtering
+
+If you produced per-chromosome files, you will need to concatenate them:
 ```bash
-for i in {1..22}; do zcat $cohort_name.chr$i.variantlist.gz; done | gzip > $cohort_name.all.variantlist.gz
+for i in {1..22}; do zcat $cohort_name.chr$i.variantlist.gz; done | sed 's/^chr//' | gzip > $cohort_name.all.variantlist.gz
 ```
+
+At this stage, you can filter your variant list to select variants which you are interested in. For convenience, we provide a script to filter on missingness and minor allele frequency:
+
+```bash
+single_cohort_munge_variantlist [variantlist] [max_missingness] [max_af]
+```
+
+If you would not like to filter, or apply extended filters such as indel removal, please still run `single_cohort_munge_variantlist 0 1` to produce a properly formatted tabixed file.
 
 ### Turning the variant info file into a group file
 
@@ -40,7 +50,7 @@ prepare-regions -o $(pwd)/geneset_data
 This process will take some time and will download a sizeable amount of data (200Gb). Once this is finished, generate a simple config file from the data using this one-liner:
 
 ```bash
-echo -e Linked_features=$(find $(pwd) -name "Linked_features.bed.gz")"\ngencode_file="$(find $(pwd) -name "gencode.basic.annotation.tsv.gz")"\nEigenPath="$(find $(pwd) -name "eigen.phred_v2.dat")"\ncaddPath="$(find $(pwd) -name "whole_genome_SNVs.tsv.gz")> config.txt
+echo -e Linked_features=$(find $(pwd) -name "Linked_features.bed.gz")"\ngencode_file="$(find $(pwd) -name "gencode.basic.annotation.protein_coding.tsv.gz")"\nEigenPath="$(find $(pwd) -name "eigen.phred_v2.dat")"\ncaddPath="$(find $(pwd) -name "whole_genome_SNVs.tsv.gz")> config.txt
 ```
 
 With this data available, it can be cross-referenced with your variants to see which variants fall within which region of interest, and build sets from that.
@@ -98,7 +108,7 @@ An example (chr21 genes) that can be run on a single machine with 10 threads:
 for i in {1..10}; do make-group-file -L chr21.genes -C config.txt -i Pomak.chr21.variantlist.gz  -g exon -o -w $(pwd) -d 10 -c $i & done
 ```
 
-Currently the file contains only info about variants, not the genes that they are relevant to.
+> :warning: **Please note that `make-group-file` can be a bit slow even for small gene lists.** This is because it has to read the entire list of exons and regulatory features in memory to compute variant overlap. 
 
 ## Step 2 : Running single-cohort SMMAT
 ```
