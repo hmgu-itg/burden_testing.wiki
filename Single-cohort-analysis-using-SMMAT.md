@@ -1,4 +1,4 @@
-## Step 1: Creating per-cohort group files
+## Step 1: Creating per-cohort variant files
 
 This step extract all positions and alleles in the cohort of interest. This is to inform the variant selector of the available pool of variants. This is achieved using the `step1` script.
 
