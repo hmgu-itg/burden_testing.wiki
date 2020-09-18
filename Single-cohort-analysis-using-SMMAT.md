@@ -110,6 +110,24 @@ for i in {1..10}; do make-group-file -L chr21.genes -C config.txt -i Pomak.chr21
 
 > :warning: **Please note that `make-group-file` can be a bit slow even for small gene lists.** This is because it has to read the entire list of exons and regulatory features in memory to compute variant overlap. 
 
+#### Concatenating group files
+
+After the step above has completed, concatenate your group files as follows:
+```bash
+find -name "group_file*.txt" -exec cat \{} \+ > group_file.txt
+```
+
+If you have used multiple selection methods for the same genes, you can postfix the gene names with the selection method (e.g. ENSGXXXXX.exon_severe).
+We also recommend removing genes with only a single filtered SNP at this stage:
+```bash
+cut -f1 concat.group.file.txt | sort | uniq -c | awk '$1==1{print $2}'> singlesnp.genes.txt
+fgrep -w -f singlesnp.genes.txt concat.group.file.txt > concat.group.file.filtered.txt
+```
+
+## Generating the matrix
+
+You will need a relatedness matrix to run analyses using this pipeline. All analysed samples must be present in the matrix. The script supports GEMMA and GCTA matrices, we recommend the latter. GCTA produces a set of files with the same prefix and the extensions `.grm.gz` and `.grm.id`.
+
 ## Step 2 : Running single-cohort SMMAT
 ```
 usage: step2 [--] [--help] [--cohort-name COHORT-NAME] [--matrix-prefix
