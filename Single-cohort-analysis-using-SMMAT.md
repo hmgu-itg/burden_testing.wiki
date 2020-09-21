@@ -121,7 +121,7 @@ If you have used multiple selection methods for the same genes, you can postfix 
 We also recommend removing genes with only a single filtered SNP at this stage:
 ```bash
 cut -f1 concat.group.file.txt | sort | uniq -c | awk '$1==1{print $2}'> singlesnp.genes.txt
-fgrep -w -f singlesnp.genes.txt concat.group.file.txt > concat.group.file.filtered.txt
+fgrep -wvf singlesnp.genes.txt concat.group.file.txt > concat.group.file.filtered.txt
 ```
 
 ## Generating the matrix
@@ -129,6 +129,16 @@ fgrep -w -f singlesnp.genes.txt concat.group.file.txt > concat.group.file.filter
 You will need a relatedness matrix to run analyses using this pipeline. All analysed samples must be present in the matrix. The script supports GEMMA and GCTA matrices, we recommend the latter. GCTA produces a set of files with the same prefix and the extensions `.grm.gz` and `.grm.id`.
 
 ## Step 2 : Running single-cohort SMMAT
+
+At this point you should have the following files:
+
+* GDS file 
+* group file containing testing groups
+* relatedness matrix files
+* phenotype file
+
+Simply pass these as arguments to step 2 as below:
+
 ```
 usage: step2 [--] [--help] [--cohort-name COHORT-NAME] [--matrix-prefix
        MATRIX-PREFIX] [--matrix-type MATRIX-TYPE] [--GDS GDS] [--pheno
@@ -155,7 +165,7 @@ optional arguments:
                        is the sample "id" and is named as such. The
                        second is the phenotype name. Please avoid
                        exotic characters in the phenotype name.
-  -g, --group-file     SMMAT group file as xxprovided by the analysis
+  -g, --group-file     SMMAT group file as provided by the analysis
                        team.
   -f, --fam-file       [optional] fam file for GEMMA matrices.
   --threads            [optional] Number of parallel threads. [default:
@@ -163,3 +173,9 @@ optional arguments:
   -o, --out            [optional] Output file. If not set,
                        [cohort].[trait].out will be used.
 ```
+
+This will produce several output files. If you ran `step2 --out test --threads 3`, the script will generate the following:
+* `test`, a tab-delimited main results file
+* `test.score.{1..3}` and `test.var.{1..3}`. These files are used for meta-analysis and contain scores for variants included in the tests. If you are doing single-cohort analysis only, you can delete or archive these files.
+
+In the `test` result file above, we recommend using `O.pval` as the main p-value. You can consider `E.pval` as well, however we have found it to be inflated in a number of cases.
