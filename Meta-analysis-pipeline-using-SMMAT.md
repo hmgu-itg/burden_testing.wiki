@@ -1,43 +1,42 @@
+The steps for meta-analysis are very similar to the single-cohort workflow. The main additional step is that the variant files have to be merged across all cohorts to incorporate variants present in some cohorts but not others. 
+
 ## Step 1: Creating per-cohort group files
 
-This step extract all positions and alleles in the cohort of interest. This is to inform the variant selector of the available pool of variants. This is achieved using the `step1` script.
-
-### Syntax
-```bash
-step1 [cohort_name] [vcf_file]
-
-   [cohort_name] : name of the cohort
-   [vcf_file]    : tabixed, gzipped VCF file. This can be single-chromosome or an autosomal file (but nothing else).
-```
-
-If you are using Singularity, then you have to wrap the call in a singularity one, like so:
-```bash
-singularity exec -B $(pwd) burden.1.6 step1 $COHORT_NAME $VCF_PATH
-```
-
-If you are using a job scheduler like SLURM, the call becomes:
-```bash
-sbatch --mem 2G -e step1.e -o step1.o --wrap "singularity exec -B $(pwd) burden.1.6 step1 $COHORT_NAME $VCF_PATH"
-```
-
-This task is not memory-intensive so small requirements should be sufficient. 
-
-The output files will have the standardized naming `[cohort_name][.chrom_name].variantlist.gz` where `chrom_name` is automatically determined by the script.
-
-If you produced per-chromosome files, you will need to concatenate them before the merging step can be run:
-```bash
-for i in {1..22}; do zcat $cohort_name.chr$i.variantlist.gz; done | gzip > $cohort_name.all.variantlist.gz
-```
+Please follow the steps outlined in (the single-cohort workflow)[https://github.com/hmgu-itg/burden_testing/wiki/Single-cohort-analysis-using-SMMAT], until you reach "Turning the variant info file into a group file" (do not execute that step).
 
 ## Intermediate Step: Merging
 
-This step can only be run with access to all variant files above from all cohorts. It merges all observed variation across the populations of study and applies filters.
+This step can only be run with access to all variant files above from all cohorts. This is typically performed centrally after every cohort has sent their per-cohort variant files. It merges all observed variation across the populations of study and applies filters.
 
 ### Syntax
 ```
 collapse_varfiles.R [output_filename] [[file_1] ... ]
 
    [output_filename] : self-explanatory
-   [[file_1] ... ]   : variant file from Step 1, separated by spaces
+   [[file_1] ... ]   : variant files from Step 1, separated by spaces
 ```
-This script will discard positions with `AN==0` and tell you about it. It will also silently discard positions whose average minor allele frequency is greater than 0.05 and missingness greater than 0.01.
+This script will discard positions with `AN==0` and tell you about it. It will also silently discard positions whose average minor allele frequency is greater than 0.05 and missingness greater than 0.01. These options cannot be parameterised, unfortunately, and must be changed in the script.
+
+### Producing group files
+
+Please follow the paragraphs "Turning the variant info file into a group file" and "Building sets using the variant selector" in (the single-cohort workflow)[https://github.com/hmgu-itg/burden_testing/wiki/Single-cohort-analysis-using-SMMAT]. 
+
+## Step 2
+
+You will have received a sets file from the central analysis team, which will have processed the variant file as above. You will also require a relatedness matrix in GCTA or GEMMA format for all analysed individuals. Please follow the pipeline outlined in "Step 2" in (the single-cohort workflow)[https://github.com/hmgu-itg/burden_testing/wiki/Single-cohort-analysis-using-SMMAT].
+
+## Step 3 : Meta-analysis
+
+This is also performed centrally by a team with access to all the output files from Step 2 above. 
+
+### Syntax for genome-wide meta-analysis
+
+The script expects a common variant set file and a set of directories containing single-cohort outputs.
+
+```
+run.meta [group file] [[cohort1_dir] [cohort2_dir] ...]
+```
+
+The directories should contain `.score.*` and `var.*` files and should follow the naming convention described above. Chunking does not need to be homogeneous across cohorts. The output is standardised and filenames will contain the names of all cohorts.
+
+It is also possible to run a single chunk instead of entire directories and to specify custom output files (useful for debugging) using `run.meta.unit`.
