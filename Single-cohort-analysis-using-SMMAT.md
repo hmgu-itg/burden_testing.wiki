@@ -49,11 +49,19 @@ For this, you will first need the eQTL, gene regions and regulatory region infor
 prepare-regions -o $(pwd)/geneset_data
 ```
 
-This process will take some time and will download a sizeable amount of data (200Gb). Once this is finished, generate a simple config file from the data using this one-liner:
+To get a list of all available options to the `prepare-regions` commands, run
 
 ```bash
-echo -e Linked_features=$(find $(pwd) -name "Linked_features.bed.gz")"\ngencode_file="$(find $(pwd) -name "gencode.basic.annotation.protein_coding.tsv.gz")"\nEigenPath="$(find $(pwd) -name "eigen.phred_v2.dat")"\ncaddPath="$(find $(pwd) -name "whole_genome_SNVs.tsv.gz")> config.txt
+prepare-regions -h
 ```
+
+This process will take some time and will download a sizeable amount of data (200Gb). The above command also generates a `config.txt` file in the `geneset_data` directory which contains location of files needed for analyses. If some files in the output directory (`geneset_data`) are later moved to a new location, the corresponding entries in the `config.txt` should be manually updated.
+
+[comment]: # Once this is finished, generate a simple config file from the data using this one-liner:
+
+[comment]: # ```bash
+[comment]: # echo -e Linked_features=$(find $(pwd) -name "Linked_features.bed.gz")"\ngencode_file="$(find $(pwd) -name "gencode.basic.annotation.protein_coding.tsv.gz")"\nEigenPath="$(find $(pwd) -name "eigen.phred_v2.dat")"\ncaddPath="$(find $(pwd) -name "whole_genome_SNVs.tsv.gz")> config.txt
+[comment]: # ```
 
 With this data available, it can be cross-referenced with your variants to see which variants fall within which region of interest, and build sets from that.
 
