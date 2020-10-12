@@ -10,7 +10,7 @@ This step can only be run with access to all variant files above from all cohort
 
 ### Syntax
 ```
-collapse_varfiles.R [output_filename] [[file_1] ... ]
+collapse.varfiles.R [output_filename] [[file_1] ... ]
 
    [output_filename] : self-explanatory
    [[file_1] ... ]   : variant files from Step 1, separated by spaces
