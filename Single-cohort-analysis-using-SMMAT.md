@@ -81,22 +81,22 @@ Your variant data and the gene overlap data can now be combined to produce set a
 The full command line arguments of the variant selector are described below. To make parallelisation easier, we expose the `-d` argument, which chunks all Gencode genes into a fixed number of chunks. The number of the chunk being computed is specified by `-c` or by setting the load sharing variables `$LSB_JOBINDEX` or `$SLURM_ARRAY_TASK_ID` for LSF and SLURM, respectively.
 
 ```
-Variant selector
-version: v12 Last modified: 2020.Mar.30
+Create group file
+version: v13 Last modified: 2020.Oct.09
 
 Usage: /usr/local/bin/burden_testing/make-group-file <parameters>
 
 Variant filter options:
-     -g  - list of gencode features.
-     -e  - list of linked GTEx featuress
-     -l  - list of linked overlapping features.
-     -x  - extend genomic regions (bp).
-     -o  - include variants with severe consequences only (more severe than missense).
-     -C  - config file
-     -i  - input variant list, tab-separated, bgzipped and indexed (required, no default, each line has to have 5 fields: chr,pos,ID,ref,alt)
+     -C  - config file (reguired, no default)
+     -i  - input variant list, tab-separated, bgzipped and TABIX indexed (required, no default, each line has to have 5 fields: chr,pos,ID,ref,alt)
+     -g  - comma separated list of GENCODE features (gene, exon, transcript, CDS or UTR)
+     -e  - comma separated list of GTEx features (promoter, CTCF, enhancer, promoterFlank, openChrom, TF_bind or allreg)
+     -l  - comma separated list of overlap features (promoter, CTCF, enhancer, promoterFlank, openChrom, TF_bind or allreg)
+     -x  - extend genomic regions by this amount (bp) (default: 0)
+     -o  - include variants with severe consequences only (more severe than missense)
 
 Parameters to set up scores for variants:
-     -s  - turn weights on. Arguments: CADD, EigenPhred
+     -s  - apply weighting; accepted values: CADD, EigenPhred
      -t  - the value with which the scores will be shifted (default value: if Eigen score weighting specified: 1, otherwise: 0)
      -k  - below the specified cutoff value, the variants will be excluded (default: 0)
 
@@ -110,6 +110,7 @@ General options:
 
 Other options:
      -h  - print this message and exit
+
 ```
 
 #### Example
