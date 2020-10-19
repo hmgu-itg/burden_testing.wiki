@@ -1,7 +1,6 @@
 ## Prerequisites and installation
 
-### Container version
-In order to run the containerised version, the only thing you need is a recent (>v3.0) version of the Singularity software. Ask your admin to install this for you if you are not superuser. If you have a HPC environment, singularity is fully compatible, but it will need to be installed on the nodes. Installation instructions can be found [on the official singularity website](https://sylabs.io/singularity/).
+In order to run the containerised version, the only thing you need is a recent (>v3.0, 3.6 recommended) version of the Singularity software. Ask your admin to install this for you if you are not superuser. If you have a HPC environment, singularity is fully compatible, but it will need to be installed on the nodes. Installation instructions can be found [on the official singularity website](https://sylabs.io/singularity/).
 
 ### Pulling the container
 Once singularity is installed, run the following on your computer, server or head node:
@@ -12,7 +11,7 @@ singularity pull shub://hmgu-itg/burden_testing
 
 This will connect to Singularity Hub and download the latest build of the container. Following this, a file named `burden_testing_latest.sif` should have been created in the current directory.
 
-## Testing the container
+### Testing the container
 
 Just run (no root required)
 
