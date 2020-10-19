@@ -3,6 +3,28 @@
 ### Container version
 In order to run the containerised version, the only thing you need is a recent (>v3.0) version of the Singularity software. Ask your admin to install this for you if you are not superuser. If you have a HPC environment, singularity is fully compatible, but it will need to be installed on the nodes. Installation instructions can be found [on the official singularity website](https://sylabs.io/singularity/).
 
+### Pulling the container
+Once singularity is installed, run the following on your computer, server or head node:
+
+```bash
+singularity pull shub://hmgu-itg/burden_testing
+```
+
+This will connect to Singularity Hub and download the latest build of the container. Following this, a file named `burden_testing_latest.sif` should have been created in the current directory.
+
+## Testing the container
+
+Just run (no root required)
+
+```
+singularity exec burden_testing_latest help
+```
+
+More details on how the software is packaged can be found [here](https://github.com/hmgu-itg/burden_testing/wiki/Containers-and-Packaging).
+
+
+## Old instructions
+> ⚠️ These instructions are deprecated and point to outdated versions of the pipeline. Please DO NOT use them unless you have a good reason.
 #### Downloading the pre-built Singularity container
 
 The most recent stable build of the container is available [through this link](https://drive.google.com/file/d/1gelkV-wYydUWqmpc6ITPxE2O9cwyWfIJ/view?usp=sharing). This is a Google Drive link, so you won't be able to `wget` it directly from the command line. Instead, we found that `rclone` gives good results. You will find steps on how to configure it [here](https://rclone.org/remote_setup/). If you use `rclone`, please set your root folder ID to `131_TC7twzq03iFG-e4IzKMUhpyDY8waZ`. We will attempt to keep this link up to date, however if you want to be sure to have the latest version, build your own container as described below.
@@ -28,12 +50,3 @@ sed -i 's/agilly/username/' Singularity_via_docker
 sudo singularity build burden.latest Singularity_via_docker
 ```
 
-## Testing the container
-
-Just run (no root required)
-
-```
-singularity exec burden_testing_latest help
-```
-
-More details on how the software is packaged can be found [here](https://github.com/hmgu-itg/burden_testing/wiki/Containers-and-Packaging).
