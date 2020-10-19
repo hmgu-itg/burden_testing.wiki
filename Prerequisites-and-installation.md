@@ -16,7 +16,7 @@ This will connect to Singularity Hub and download the latest build of the contai
 Just run (no root required)
 
 ```
-singularity exec burden_testing_latest help
+singularity exec burden_testing_latest.sif help
 ```
 
 More details on how the software is packaged can be found [here](https://github.com/hmgu-itg/burden_testing/wiki/Containers-and-Packaging).
