@@ -19,6 +19,8 @@ Just run (no root required)
 singularity exec burden_testing_latest.sif help
 ```
 
+> ℹ️ All analyses described in this wiki should work out-of-the-box. If you encounter errors that look like missing libraries, missing software or paths, it is likely that your system's configuration, a part of which can get imported by Singularity, is interfering with the container. Please try giving the `--containall` argument to singularity. If your problem does not go away, please contact the developers.
+
 More details on how the software is packaged can be found [here](https://github.com/hmgu-itg/burden_testing/wiki/Containers-and-Packaging).
 
 
