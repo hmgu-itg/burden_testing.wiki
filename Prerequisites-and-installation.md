@@ -9,7 +9,10 @@ Once singularity is installed, run the following on your computer, server or hea
 singularity pull shub://hmgu-itg/burden_testing
 ```
 
+
 This will connect to Singularity Hub and download the latest build of the container. Following this, a file named `burden_testing_latest.sif` should have been created in the current directory.
+
+> ℹ️ By default, the above will pull the latest stable build. However, we are continuously improving the pipeline with bugfixes and new features. You can download the latest development version by using `singularity pull shub://hmgu-itg/burden_testing:dev` instead. Similarly, if we have built a custom version for you, please affix the appropriate tag to the `pull` URI. You can see all our currently built containers by visiting our [Singularity Hub collection](https://singularity-hub.org/collections/4221).
 
 ### Testing the container
 
