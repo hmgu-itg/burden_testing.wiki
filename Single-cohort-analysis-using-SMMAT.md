@@ -63,22 +63,32 @@ Usage: ./prepare-regions -o <output directory> : required, output directory
 
 `prepare-regions` performs two implicit steps:
 
--- downloading the data
--- merging it
+- download all the necessary data
+- merge it
 
-Run it the following way:
+Normally, both steps should be run in one go:
 
 ```bash
 prepare-regions -o $(pwd)/geneset_data
 ```
 
-To get a list of all available options to the `prepare-regions` commands, run
+However, if you want to run the downloading and merging steps separately, you can just download data first:
 
-```bash
-prepare-regions -h
+```
+prepare-regions -o $(pwd)/geneset_data -d -r
+
 ```
 
-This process will take some time and will download a sizeable amount of data (200Gb). The above command also generates a `config.txt` file in the `geneset_data` directory which contains location of files needed for analyses. If some files in the output directory (`geneset_data`) are later moved to a new location, the corresponding entries in the `config.txt` should be manually updated.
+(note that you can restart this step, in case of Internet connectivity issues)
+
+and then do the merging:
+
+```
+prepare-regions -o $(pwd)/geneset_data -r
+
+```
+
+The downloading and merging process will take some time and will download a sizeable amount of data (200Gb). The above command also generates a `config.txt` file in the `geneset_data` directory which contains location of files needed for analyses. If some files in the output directory (`geneset_data`) are later moved to a new location, the corresponding entries in the `config.txt` should be manually updated.
 
 <!--- 
 Once this is finished, generate a simple config file from the data using this one-liner:
