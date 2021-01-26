@@ -43,7 +43,30 @@ single_cohort_munge_variantlist [variantlist] [max_missingness] [max_af]
 
 ### Turning the variant info file into a group file
 
-For this, you will first need the eQTL, gene regions and regulatory region information. This info is downloaded from online sources by the `prepare-regions` script. Run it the following way:
+For this, you will first need the eQTL, gene regions and regulatory region information. This info is downloaded from online sources by the `prepare-regions` script. To get a list of all available options to the `prepare-regions` commands, run
+
+```bash
+prepare-regions -h
+```
+
+```
+Usage: ./prepare-regions -o <output directory> : required, output directory
+          -n : optional, do not download Eigen scores
+          -c : optional, do not download CADD scores
+          -x : optional, create backup of the downloaded data
+          -r : optional, re-use previous downloads if present
+          -d : optional, just download data and exit, do not process them
+          -s : optional, do not perform checksums (unsafe)
+          -t : optional, directory to store temporary data, default: "/tmp"
+          -e <ftp://ftp.ensembl.org> : optional, Ensembl FTP server
+```
+
+`prepare-regions` performs two implicit steps:
+
+-- downloading the data
+-- merging it
+
+Run it the following way:
 
 ```bash
 prepare-regions -o $(pwd)/geneset_data
