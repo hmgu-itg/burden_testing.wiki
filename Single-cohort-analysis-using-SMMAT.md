@@ -117,7 +117,7 @@ The full command line arguments of the variant selector are described below. To 
 Create group file
 version: v13 Last modified: 2020.Oct.09
 
-Usage: /usr/local/bin/burden_testing/make-group-file <parameters>
+Usage: make-group-file <parameters>
 
 Variant filter options:
      -C  - config file (reguired, no default)
