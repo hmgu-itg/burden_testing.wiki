@@ -2,7 +2,7 @@
 _**Note:** We recommend using SMMAT even in a single-cohort setting for its computational efficiency._
 
 You can run 3 different pipelines using MUMMY:
-![](https://github.com/hmgu-itg/burden_testing/blob/master/SMMAT_pipelines.png?raw=true)
+![](https://github.com/hmgu-itg/burden_testing/blob/stable/SMMAT_pipelines.png?raw=true)
 
 ### Pipeline 1. Single-cohort variant aggregation test using MONSTER
 
