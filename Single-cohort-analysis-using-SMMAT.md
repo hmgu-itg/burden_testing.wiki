@@ -90,14 +90,6 @@ prepare-regions -o $(pwd)/geneset_data -r
 
 The downloading and merging process will take some time and will download a sizeable amount of data (200Gb). The above command also generates a `config.txt` file in the `geneset_data` directory which contains location of files needed for analyses. If some files in the output directory (`geneset_data`) are later moved to a new location, the corresponding entries in the `config.txt` should be manually updated.
 
-<!--- 
-Once this is finished, generate a simple config file from the data using this one-liner:
-
-```bash
-echo -e Linked_features=$(find $(pwd) -name "Linked_features.bed.gz")"\ngencode_file="$(find $(pwd) -name "gencode.basic.annotation.protein_coding.tsv.gz")"\nEigenPath="$(find $(pwd) -name "eigen.phred_v2.dat")"\ncaddPath="$(find $(pwd) -name "whole_genome_SNVs.tsv.gz")> config.txt
-```
--->
-
 With this data available, it can be cross-referenced with your variants to see which variants fall within which region of interest, and build sets from that.
 
 ### Building sets using the variant selector
@@ -106,7 +98,7 @@ Your variant data and the gene overlap data can now be combined to produce set a
 
 |name|description|arguments|
 |-|-|-|
-|exon severe|variants with a "high" predicted consequence according to [Ensembl](https://m.ensembl.org/info/genome/variation/prediction/predicted_data.html) (roughly equivalent to more severe than missense)|`-o`|
+|exon severe|variants with a "high" predicted consequence according to [Ensembl](https://m.ensembl.org/info/genome/variation/prediction/predicted_data.html) (roughly equivalent to more severe than missense)|`-g exon -o`|
 |exon CADD|all exonic variants (+50 bp outside of exons) weighted by [CADD scores](http://www.ncbi.nlm.nih.gov/pubmed/30371827)|`-g exon -x 50 -s CADD`|
 |exon regulatory| same as above, but weighted by [Eigen scores](http://www.columbia.edu/~ii2135/information_eigen.html) (phred-scaled). Variants in regulatory regions that overlap with eQTL for that gene are also included.|`-g exon -x 50 -e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
 |regulatory only|same as above but excluding exonic variants|`-e promoter,enhancer,TF_bind -l promoter,enhancer,TF_bind -s EigenPhred`|
