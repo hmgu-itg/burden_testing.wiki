@@ -6,20 +6,21 @@ In order to run the containerised version, the only thing you need is a recent (
 Once singularity is installed, run the following on your computer, server or head node:
 
 ```bash
-singularity pull shub://hmgu-itg/burden_testing
+singularity pull library://ycp93/default/burden_testing:1.5.1
 ```
 
+This will connect to [Singularity Container Services](https://cloud.sylabs.io/home) and download the burden testing container. Following this, a file named `burden_testing_1.5.1.sif` should have been created in the current directory.
 
-This will connect to Singularity Hub and download the latest build of the container. Following this, a file named `burden_testing_latest.sif` should have been created in the current directory.
+> ℹ️ You can find all available build of the burden testing containers at https://cloud.sylabs.io/library/ycp93/default/burden_testing.
+Please contact [Young-Chan](mailto:young-chan.park@helmholtz-muenchen.de), [Arthur](mailto:arthur.gilly@helmholtz-muenchen.de), or [Andrei](mailto:andrei.barysenka@helmholtz-muenchen.de) if you encounter any problem or need a custom build of the container. You can also view our legacy containers at [Singularity Hub collection](https://singularity-hub.org/collections/4221) and pull them with `singularity pull shub://hmgu-itg/burden_testing`.
 
-> ℹ️ By default, the above will pull the latest stable build. However, we are continuously improving the pipeline with bugfixes and new features. You can download the latest development version by using `singularity pull shub://hmgu-itg/burden_testing:dev` instead. Similarly, if we have built a custom version for you, please affix the appropriate tag to the `pull` URI. You can see all our currently built containers by visiting our [Singularity Hub collection](https://singularity-hub.org/collections/4221).
 
 ### Testing the container
 
 Just run (no root required)
 
 ```
-singularity exec burden_testing_latest.sif help
+singularity exec burden_testing_1.5.1.sif help
 ```
 
 > ℹ️ All analyses described in this wiki should work out-of-the-box. If you encounter errors that look like missing libraries, missing software or paths, it is likely that your system's configuration, a part of which can get imported by Singularity, is interfering with the container. Please try giving the `--containall` argument to singularity. If your problem does not go away, please contact the developers.
