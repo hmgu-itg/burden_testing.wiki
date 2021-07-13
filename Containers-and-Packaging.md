@@ -1,4 +1,4 @@
-> **Note:**These remarks are intended for the curious or container power-user. Reading this is not needed for normal use.
+> **Note:**These remarks are intended for the curious or container power-user. Reading this is not needed for normal use. In addition, Singularity Hub has been deprecated, so we moved the containers to https://cloud.sylabs.io/library/hmgu-itg/default/burden_testing
 
 Originally, the container was written as a Singularity definition file, with the objective of hosting the container as a readily-available resource on [Singularity Hub](https://singularity-hub.org). In the process of building, the singularity file stored in the repository clones the repository itself, which contains all the scripts and executables it needs to perform its scientific function.
 
