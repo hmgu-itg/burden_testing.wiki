@@ -9,12 +9,12 @@ Once singularity is installed, run the following on your computer, server or hea
 singularity pull library://hmgu-itg/default/burden_testing:latest
 ```
 
-This will connect to [Singularity Container Services](https://cloud.sylabs.io/home) and download the latest burden testing container. Following this, a file named `burden_testing_latest.sif` should have been created in the current directory. You can check which version the downloaded image is by running `singularity inspect burden_testing_latest.sif | grep Version`
+This will connect to [Singularity Container Services](https://cloud.sylabs.io/home) and download the latest burden testing container. Following this, a file named `burden_testing_latest.sif` should have been created in the current directory. You can check which version the downloaded image is by running `singularity inspect burden_testing_latest.sif | grep singularity.deffile.from`
 
-> ℹ️ Pulling an image using the `latest` tag will download an image file with the `_latest.sif` file name. For cleanly keeping track of your analysis history, we recommend pulling images using specific version tags (e.g. `:1.5.2`)
+> ℹ️ Pulling an image using the `latest` tag will download an image file with the `_latest.sif` file name. For cleanly keeping track of your analysis history, we recommend pulling images using specific version tags (e.g. `:1.5.4`)
 
 > ℹ️ You can find all available version of the burden testing containers at https://cloud.sylabs.io/library/hmgu-itg/default/burden_testing.
-Please contact [Young-Chan](mailto:young-chan.park@helmholtz-muenchen.de), [Arthur](mailto:arthur.gilly@helmholtz-muenchen.de), or [Andrei](mailto:andrei.barysenka@helmholtz-muenchen.de) if you encounter any problem or need a custom build of the container. You can also view our legacy containers at [Singularity Hub collection](https://singularity-hub.org/collections/4221) and pull them with `singularity pull shub://hmgu-itg/burden_testing`.
+Please contact [Young-Chan](mailto:young-chan.park@helmholtz-muenchen.de) or [Arthur](mailto:arthur.gilly@helmholtz-muenchen.de) if you encounter any problem or need a custom build of the container. You can also view our legacy containers at [Singularity Hub collection](https://singularity-hub.org/collections/4221) and pull them with `singularity pull shub://hmgu-itg/burden_testing`.
 
 
 ### Testing the container
