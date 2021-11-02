@@ -11,6 +11,8 @@ singularity pull library://hmgu-itg/default/burden_testing:latest
 
 This will connect to [Singularity Container Services](https://cloud.sylabs.io/home) and download the latest burden testing container. Following this, a file named `burden_testing_latest.sif` should have been created in the current directory. You can check which version the downloaded image is by running `singularity inspect burden_testing_latest.sif | grep singularity.deffile.from`
 
+> ℹ️ As of October 18th, 2021, latest version of the container is v1.5.4 
+
 > ℹ️ Pulling an image using the `latest` tag will download an image file with the `_latest.sif` file name. For cleanly keeping track of your analysis history, we recommend pulling images using specific version tags (e.g. `:1.5.4`)
 
 > ℹ️ You can find all available version of the burden testing containers at https://cloud.sylabs.io/library/hmgu-itg/default/burden_testing.
